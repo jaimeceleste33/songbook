@@ -76,6 +76,13 @@ export function mergeChordLine(chordLine: string, lyric: string): string {
       const next = out.slice(col).search(/\S/)
       if (next > 0 && next <= 2) col += next
     }
+    // A chord one letter into a word belongs to the word's start: sites
+    // misalign chords by a column, and `S[F9]olo` splits the word on stage.
+    // Two letters or more in is a real syllable: `ras[B]gó` stays.
+    const startsWord = col === 1 || /\s/.test(out[col - 2] ?? '')
+    if (lyricOnly && /\S/.test(out[col] ?? '') && /\S/.test(out[col - 1] ?? '') && startsWord) {
+      col -= 1
+    }
     out = `${out.slice(0, col)}[${chords[k].chord}]${out.slice(col)}`
   }
   return lyricOnly ? out.trimEnd() : out.trim()
