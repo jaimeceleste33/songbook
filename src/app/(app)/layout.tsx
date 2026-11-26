@@ -9,9 +9,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const member = await requireMember()
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    // The safe-area insets go on this wrapper, which has no padding of its own,
+    // so they add to the gutters below instead of replacing them.
+    <div className="flex min-h-dvh flex-col safe-pad">
       <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center gap-1 px-4 py-3">
+        {/* Too many links for a phone: they scroll inside the bar, never the page. */}
+        <nav className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto whitespace-nowrap px-4 py-3 [scrollbar-width:none] [&>*]:shrink-0">
           <Link href="/" className="mr-3 flex items-center gap-2 font-semibold">
             <span className="text-xl">🎵</span>
             <span className="hidden sm:inline">Songbook</span>
@@ -33,8 +36,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <LogoutButton />
         </nav>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 safe-pad">{children}</main>
-      <footer className="mx-auto max-w-5xl px-4 pb-6 pt-10 safe-pad">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{children}</main>
+      <footer className="mx-auto max-w-5xl px-4 pb-8 pt-10">
         <Credit />
       </footer>
     </div>

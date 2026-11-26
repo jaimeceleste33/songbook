@@ -249,7 +249,7 @@ export function SongEditor({
         </p>
       ) : null}
 
-      <div className="sticky bottom-0 -mx-4 border-t border-border bg-bg/90 px-4 py-3 backdrop-blur safe-pad">
+      <div className="sticky bottom-0 -mx-4 border-t border-border bg-bg/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
         {/* Not type="submit": saving goes through `save` so a big loss is asked about first. */}
         <button
           type="button"

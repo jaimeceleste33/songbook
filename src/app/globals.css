@@ -41,7 +41,15 @@ body {
   touch-action: manipulation;
 }
 
-/* Respect the iPad's rounded corners and home indicator. */
+/*
+ * Respect the iPad's rounded corners and home indicator.
+ *
+ * This REPLACES the element's side and bottom padding: it sits outside
+ * Tailwind's layers, so it beats `px-4`, `pb-6` or `p-3` on the same element
+ * — and the insets are 0 on a phone held upright, which left the content
+ * glued to the screen edges. Put it on a wrapper with no padding of its own,
+ * or use `max(<padding>, env(safe-area-inset-*))` where both are needed.
+ */
 .safe-pad {
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);

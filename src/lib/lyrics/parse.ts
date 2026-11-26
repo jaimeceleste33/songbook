@@ -40,6 +40,21 @@ export function matchHeader(line: string): string | null {
 }
 
 /**
+ * Invisible characters that copying from a web page drags along — Safari on
+ * iPhone copying from chord sites leaves a zero-width space on every line.
+ * A line ending in one is no longer "only chords" nor "only [Part]", so
+ * nothing in it is recognised. Zero-width joiner (U+200D) stays: emoji use it.
+ */
+const INVISIBLE = /[\u00AD\u200B\u200C\u200E\u200F\u2060\uFEFF]/g
+/** Windows/old-Mac line ends and Unicode line/paragraph separators. */
+const ODD_BREAK = /\r\n?|[\u2028\u2029]/g
+
+/** Text as typed: plain `\n` line breaks and no invisible characters. */
+export function cleanText(raw: string): string {
+  return raw.replace(ODD_BREAK, '\n').replace(INVISIBLE, '')
+}
+
+/**
  * Turns a "chords above the lyrics" sheet — the way chord sites print it —
  * into chords inside the lyric line. Text that has no chord lines comes back
  * unchanged, so this is safe to run on anything.
@@ -49,7 +64,7 @@ export function matchHeader(line: string): string | null {
  * stays on its own as `[E]  [B]`.
  */
 export function inlineChords(raw: string): string {
-  const lines = raw.replace(/\r\n?/g, '\n').split('\n')
+  const lines = cleanText(raw).split('\n')
   const out: string[] = []
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
